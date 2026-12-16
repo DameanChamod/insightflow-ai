@@ -1,0 +1,28 @@
+# Virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Environment variables
+.env
+.env.*
+
+# Private datasets
+data/
+
+# Testing
+.pytest_cache/
+.coverage
+
+# Frontend
+node_modules/
+dist/
+
+# Development tools
+.ruff_cache/
+.vscode/
+
+# Logs
+*.log
