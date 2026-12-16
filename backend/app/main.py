@@ -3,6 +3,9 @@ import io
 import pandas as pd
 from fastapi import FastAPI, HTTPException, UploadFile
 
+from backend.app.services.profiler import profile_dataset
+
+
 app = FastAPI(
     title="InsightFlow AI",
     description="Autonomous AI Data Analyst",
@@ -18,6 +21,7 @@ def health_check() -> dict[str, str]:
         "application": "InsightFlow AI",
         "version": app.version,
     }
+
 
 MAX_FILE_SIZE = 5 * 1024 * 1024
 
@@ -42,6 +46,7 @@ def upload_dataset(file: UploadFile):
 
     try:
         df = pd.read_csv(io.BytesIO(contents))
+
     except (pd.errors.EmptyDataError, pd.errors.ParserError, UnicodeError):
         raise HTTPException(
             status_code=400,
@@ -50,10 +55,5 @@ def upload_dataset(file: UploadFile):
 
     return {
         "filename": file.filename,
-        "rows": df.shape[0],
-        "columns": df.shape[1],
-        "column_names": df.columns.tolist(),
-        "missing_values": int(df.isna().sum().sum()),
-        "duplicate_rows": int(df.duplicated().sum()),
-        "data_types": df.dtypes.astype(str).to_dict(),
+        "profile": profile_dataset(df),
     }
