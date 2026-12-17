@@ -4,7 +4,7 @@ import pandas as pd
 from fastapi import FastAPI, HTTPException, UploadFile
 
 from backend.app.services.profiler import profile_dataset
-
+from backend.app.services.outliers import detect_outliers
 
 app = FastAPI(
     title="InsightFlow AI",
@@ -57,4 +57,5 @@ def upload_dataset(file: UploadFile):
         "filename": file.filename,
         "profile": profile_dataset(df),
         "statistics": calculate_statistics(df),
+        "outliers": detect_outliers(df),
     }
