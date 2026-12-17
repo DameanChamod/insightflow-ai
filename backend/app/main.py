@@ -1,5 +1,5 @@
 import io
-
+from backend.app.services.statistics import calculate_statistics
 import pandas as pd
 from fastapi import FastAPI, HTTPException, UploadFile
 
@@ -56,4 +56,5 @@ def upload_dataset(file: UploadFile):
     return {
         "filename": file.filename,
         "profile": profile_dataset(df),
+        "statistics": calculate_statistics(df),
     }
